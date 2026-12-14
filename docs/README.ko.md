@@ -24,7 +24,11 @@
 
 </details>
 
-## 빌드 및 실행
+## 설치하기 (macOS 14 이상)
+
+[릴리스 목록](https://github.com/yootaki/pomemo-notch/releases)에 **`.dmg`** 파일이 있으면 다운로드해 여세요. **Pomemo Notch**를 **응용 프로그램** 폴더로 드래그한 다음 그 폴더에서 실행하세요. Apple silicon과 Intel Mac에서 같은 파일을 사용할 수 있습니다. 아직 DMG가 없다면 아래 안내에 따라 직접 빌드할 수 있습니다.
+
+### 소스에서 빌드하기
 
 **macOS 14 이상**과 Swift 5.9 이상이 포함된 Xcode 또는 Command Line Tools가 필요합니다. 개발 도구가 없다면 먼저 `xcode-select --install`을 실행하세요. 외부 패키지는 필요하지 않습니다.
 

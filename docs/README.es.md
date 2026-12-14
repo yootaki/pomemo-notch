@@ -24,7 +24,11 @@ En los Mac sin muesca, el temporizador aparece centrado en la parte superior de 
 
 </details>
 
-## Compilar y abrir la app
+## Instalación en macOS 14 o posterior
+
+Si hay un archivo **`.dmg`** en [Releases](https://github.com/yootaki/pomemo-notch/releases), descárgalo y ábrelo. Arrastra **Pomemo Notch** a **Aplicaciones** y abre la app desde allí. El mismo archivo sirve para Mac con chip de Apple y con procesador Intel. Si todavía no hay un DMG, sigue los pasos de compilación.
+
+### Compilar desde el código fuente
 
 Necesitas **macOS 14 o posterior** y Xcode o las herramientas de línea de comandos con Swift 5.9 o posterior. Si aún no las tienes, ejecuta `xcode-select --install`. La app no tiene dependencias externas.
 

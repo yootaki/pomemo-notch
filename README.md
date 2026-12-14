@@ -24,7 +24,11 @@ On Macs without a notch, the timer sits at the top center of the screen. The app
 
 </details>
 
-## Build and run
+## Install on macOS 14 or later
+
+Check [Releases](https://github.com/yootaki/pomemo-notch/releases) for a **`.dmg`**. Open it, drag **Pomemo Notch** to **Applications**, then launch the app from there. One download works on Apple silicon and Intel Macs. If no DMG is listed, you can build from source below.
+
+### Build from source
 
 **macOS 14+** · Swift 5.9+ · Xcode or Command Line Tools. If you need the tools, run `xcode-select --install` first. There are no third-party dependencies.
 
@@ -63,6 +67,8 @@ The app stores the note and timer in `UserDefaults` on your Mac. It makes no net
 ```sh
 "build/Pomemo Notch.app/Contents/MacOS/PomemoNotch" --self-test
 ```
+
+For signed builds, see the [macOS distribution guide](docs/RELEASING.md).
 
 If a synced folder interferes with code signing, build in a temporary directory.
 

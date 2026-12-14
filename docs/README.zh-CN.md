@@ -24,7 +24,11 @@
 
 </details>
 
-## 构建与运行
+## 安装（macOS 14 及以上）
+
+如果[发布页](https://github.com/yootaki/pomemo-notch/releases)提供 **`.dmg`** 文件，请下载并打开，将 **Pomemo Notch** 拖入**应用程序**文件夹，再从该文件夹启动。这个安装包同时支持 Apple 芯片和 Intel 芯片的 Mac。如果尚无 DMG，可以按照以下步骤从源码构建。
+
+### 从源码构建
 
 需要 **macOS 14 或更高版本**，以及包含 Swift 5.9 或更高版本的 Xcode 或命令行工具。如果尚未安装开发工具，请先运行 `xcode-select --install`。无需第三方依赖。
 
