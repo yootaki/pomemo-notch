@@ -19,3 +19,7 @@ xcuserdata/
 *.mobileprovision
 *.provisionprofile
 *.keychain*
+*.certSigningRequest
+*.pfx
+*.dmg
+*.dmg.sha256

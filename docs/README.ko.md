@@ -10,6 +10,11 @@
   <img src="gallery.png" width="842" alt="왼쪽에는 타이머와 메모장, 오른쪽에는 집중할 때와 쉴 때 노치에 나타나는 분홍색 표정과 남은 시간이 보입니다.">
 </p>
 
+<p align="center">
+  <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Mac용 다운로드 · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
+  <sub>macOS 14+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; Apple 공증 미완료</sub>
+</p>
+
 **25분 집중**을 시작하면 노치 왼쪽에 분홍색 픽셀 얼굴이, 오른쪽에 남은 시간이 나타납니다. 문득 떠오른 생각은 패널을 열어 적고 <kbd>Esc</kbd>를 눌러 작업으로 돌아가세요. 타이머는 계속 돌아갑니다. 준비되면 **5분 휴식**을 시작하세요.
 
 노치가 없는 Mac에서는 화면 상단 중앙에 타이머가 표시됩니다. 앱 화면은 일본어로 제공됩니다.
@@ -24,7 +29,25 @@
 
 </details>
 
-## 빌드 및 실행
+## DMG로 설치하기
+
+DMG를 열어 **Pomemo Notch**를 **응용 프로그램** 폴더로 드래그한 뒤 그 폴더에서 실행하세요. 메뉴 막대에 타이머가 표시됩니다.
+
+> **Apple 공증 미완료**<br>
+> 처음 실행할 때 macOS가 앱을 차단할 수 있습니다. 이 버전은 임시 서명만 적용했으며 Developer ID 서명과 Apple 공증을 받지 않았습니다. 경고가 표시되면 [Apple 안내](https://support.apple.com/ko-kr/102445)를 먼저 확인하세요.
+
+<details>
+<summary>다운로드한 파일 확인하기</summary>
+
+[SHA-256 파일](https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256)을 DMG와 같은 폴더에 저장한 뒤 해당 폴더에서 아래 명령을 실행하세요. `OK`가 표시되면 두 값이 일치합니다. 검증에 실패하면 다운로드한 파일을 삭제하세요.
+
+```sh
+shasum -a 256 -c Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256
+```
+
+</details>
+
+## 소스에서 빌드하기
 
 **macOS 14 이상**과 Swift 5.9 이상이 포함된 Xcode 또는 Command Line Tools가 필요합니다. 개발 도구가 없다면 먼저 `xcode-select --install`을 실행하세요. 외부 패키지는 필요하지 않습니다.
 

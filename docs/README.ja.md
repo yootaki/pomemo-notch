@@ -10,6 +10,11 @@
   <img src="gallery.png" width="842" alt="左はタイマーと一時メモ。右は集中中と休憩中のノッチ表示。休憩中はピンクのドット顔が笑顔になります。">
 </p>
 
+<p align="center">
+  <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Mac版をダウンロード · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
+  <sub>macOS 14+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; Apple未公証</sub>
+</p>
+
 **25分の集中**を始めると、ノッチの左にピンクのドット顔、右に残り時間が現れます。ふと思いついたことは、パネルにメモして <kbd>Esc</kbd> で作業に戻れます。タイマーはそのまま進みます。区切りがついたら、好きなタイミングで**5分の休憩**をどうぞ。
 
 ノッチのないMacでは、画面上部の中央に表示します。アプリの表示言語は日本語です。
@@ -24,7 +29,25 @@
 
 </details>
 
-## ビルドと起動
+## DMGからインストール
+
+DMGを開き、**Pomemo Notch** を **Applications** にドラッグします。「アプリケーション」から起動すると、メニューバーにタイマーが表示されます。
+
+> **Apple未公証**<br>
+> 初回起動時にmacOSがアプリをブロックすることがあります。このアプリはアドホック署名で、Developer IDによる署名とAppleの公証は受けていません。警告が出たら、[Appleの案内](https://support.apple.com/ja-jp/102445)を確認してください。
+
+<details>
+<summary>ダウンロードしたファイルを確認する</summary>
+
+[SHA-256ファイル](https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256)をDMGと同じフォルダに保存し、そのフォルダで次のコマンドを実行します。`OK` と表示されれば一致しています。一致しない場合はファイルを削除してください。
+
+```sh
+shasum -a 256 -c Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256
+```
+
+</details>
+
+## ソースからビルド
 
 **macOS 14以降**、Swift 5.9以降を含むXcodeまたはCommand Line Toolsが必要です。開発ツールが入っていなければ、先に `xcode-select --install` を実行してください。外部パッケージは使いません。
 

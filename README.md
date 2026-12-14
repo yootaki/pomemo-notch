@@ -10,6 +10,11 @@
   <img src="docs/gallery.png" width="842" alt="The scratchpad and timer on the left. A pink pixel face counts down a focus session and smiles during a break on the right.">
 </p>
 
+<p align="center">
+  <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Download for Mac · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
+  <sub>macOS 14+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; Not notarized by Apple</sub>
+</p>
+
 Start a **25-minute focus session**. A tiny pink face sits to the left of the notch, with the countdown on the right. When a thought interrupts you, open the panel, jot it down and press <kbd>Esc</kbd>. The timer keeps running. Start your **5-minute break** when you’re ready.
 
 On Macs without a notch, the timer sits at the top center of the screen. The app interface is in Japanese.
@@ -24,7 +29,25 @@ On Macs without a notch, the timer sits at the top center of the screen. The app
 
 </details>
 
-## Build and run
+## Install the DMG
+
+Open the DMG, drag **Pomemo Notch** to **Applications**, then launch it from that folder. Look for the timer in the menu bar.
+
+> **Not notarized by Apple**<br>
+> macOS may block the first launch. The app has an ad hoc signature, no Developer ID, and no Apple notarization. If you see a warning, read [Apple’s guidance](https://support.apple.com/en-us/102445) before deciding whether to open it.
+
+<details>
+<summary>Check the download</summary>
+
+Save the [SHA-256 file](https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256) beside the DMG. In Terminal, run this command in that folder. The result should be `OK`. If it fails, discard the download.
+
+```sh
+shasum -a 256 -c Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256
+```
+
+</details>
+
+## Build from source
 
 **macOS 14+** · Swift 5.9+ · Xcode or Command Line Tools. If you need the tools, run `xcode-select --install` first. There are no third-party dependencies.
 
