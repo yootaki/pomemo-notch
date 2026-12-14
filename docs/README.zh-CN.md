@@ -10,6 +10,11 @@
   <img src="gallery.png" width="842" alt="左侧是计时器和便签，右侧是专注和休息时的刘海显示。休息时，粉色像素小脸会露出笑容。">
 </p>
 
+<p align="center">
+  <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ 下载 Mac 版 · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
+  <sub>macOS 14+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; 未经 Apple 公证</sub>
+</p>
+
 开始 **25 分钟的专注**后，刘海左边会出现一张粉色像素小脸，右边显示倒计时。突然有了灵感？打开面板记下来，再按 <kbd>Esc</kbd> 回到手头的工作，计时不会中断。准备好了，再手动开始 **5 分钟的休息**。
 
 没有刘海的 Mac 会在屏幕顶部居中显示计时器。应用界面为日语。
@@ -24,7 +29,25 @@
 
 </details>
 
-## 构建与运行
+## 从 DMG 安装
+
+打开 DMG，将 **Pomemo Notch** 拖入“应用程序”文件夹，再从该文件夹启动。计时器会出现在菜单栏中。
+
+> **未经 Apple 公证**<br>
+> 首次打开时，macOS 可能会阻止应用运行。此版本采用临时签名，没有 Developer ID 签名，也未经过 Apple 公证。如果出现警告，请先阅读 [Apple 的说明](https://support.apple.com/zh-cn/102445)。
+
+<details>
+<summary>验证下载文件</summary>
+
+将 [SHA-256 校验文件](https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256)与 DMG 保存在同一文件夹中，然后在该文件夹中运行以下命令。结果应为 `OK`。如果校验失败，请删除下载的文件。
+
+```sh
+shasum -a 256 -c Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256
+```
+
+</details>
+
+## 从源码构建
 
 需要 **macOS 14 或更高版本**，以及包含 Swift 5.9 或更高版本的 Xcode 或命令行工具。如果尚未安装开发工具，请先运行 `xcode-select --install`。无需第三方依赖。
 

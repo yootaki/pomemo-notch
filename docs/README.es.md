@@ -10,6 +10,11 @@
   <img src="gallery.png" width="842" alt="A la izquierda, el temporizador y el bloc de notas. A la derecha, la cuenta atrás con una carita rosa que sonríe durante el descanso.">
 </p>
 
+<p align="center">
+  <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Descargar para Mac · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
+  <sub>macOS 14+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; Sin notarización de Apple</sub>
+</p>
+
 Al iniciar **25 minutos de concentración**, verás una carita rosa a la izquierda de la cámara y la cuenta atrás a la derecha. Si se te ocurre algo, abre el panel, anótalo y pulsa <kbd>Esc</kbd> para volver al trabajo. El tiempo sigue corriendo. Empieza tu **descanso de 5 minutos** cuando quieras.
 
 En los Mac sin muesca, el temporizador aparece centrado en la parte superior de la pantalla. La interfaz está en japonés.
@@ -24,7 +29,25 @@ En los Mac sin muesca, el temporizador aparece centrado en la parte superior de 
 
 </details>
 
-## Compilar y abrir la app
+## Instalar desde el DMG
+
+Abre el DMG, arrastra **Pomemo Notch** a **Aplicaciones** y abre la app desde esa carpeta. El temporizador aparecerá en la barra de menús.
+
+> **Sin notarización de Apple**<br>
+> macOS puede bloquear el primer inicio. Esta versión lleva una firma ad hoc y carece de firma de Developer ID y de notarización de Apple. Si aparece un aviso, consulta la [guía de Apple](https://support.apple.com/es-es/102445) antes de abrirla.
+
+<details>
+<summary>Verificar la descarga</summary>
+
+Guarda el [archivo SHA-256](https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256) junto al DMG y ejecuta este comando en esa carpeta. El resultado debe ser `OK`. Si la verificación falla, elimina la descarga.
+
+```sh
+shasum -a 256 -c Pomemo-Notch-0.3.0-universal-unnotarized.dmg.sha256
+```
+
+</details>
+
+## Compilar desde el código fuente
 
 Necesitas **macOS 14 o posterior** y Xcode o las herramientas de línea de comandos con Swift 5.9 o posterior. Si aún no las tienes, ejecuta `xcode-select --install`. La app no tiene dependencias externas.
 
