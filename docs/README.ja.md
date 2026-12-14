@@ -1,0 +1,81 @@
+<h1 align="center">Pomemo Notch</h1>
+
+<p align="center"><strong>Macのノッチに、ポモドーロタイマーと小さなメモ帳を。</strong></p>
+
+<p align="center">
+  <a href="../README.md">English</a> · <strong>日本語</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
+</p>
+
+<p align="center">
+  <img src="gallery.png" width="842" alt="左はタイマーと一時メモ。右は集中中と休憩中のノッチ表示。休憩中はピンクのドット顔が笑顔になります。">
+</p>
+
+**25分の集中**を始めると、ノッチの左にピンクのドット顔、右に残り時間が現れます。ふと思いついたことは、パネルにメモして <kbd>Esc</kbd> で作業に戻れます。タイマーはそのまま進みます。区切りがついたら、好きなタイミングで**5分の休憩**をどうぞ。
+
+ノッチのないMacでは、画面上部の中央に表示します。アプリの表示言語は日本語です。
+
+<details>
+<summary>スクリーンショットを個別に見る</summary>
+
+| 集中 | 休憩 |
+| :---: | :---: |
+| <img src="panel.png" width="336" alt="集中 · 25:00"> | <img src="break.png" width="336" alt="休憩 · 05:00"> |
+| <img src="timer.png" width="296" alt="集中 · 18:34"> | <img src="break-timer.png" width="296" alt="休憩 · 03:23"> |
+
+</details>
+
+## ビルドと起動
+
+**macOS 14以降**、Swift 5.9以降を含むXcodeまたはCommand Line Toolsが必要です。開発ツールが入っていなければ、先に `xcode-select --install` を実行してください。外部パッケージは使いません。
+
+```sh
+git clone https://github.com/yootaki/pomemo-notch.git
+cd pomemo-notch
+bash build.sh
+open "build/Pomemo Notch.app"
+```
+
+`Pomodoro checks passed` が表示されたらビルドとテストは完了です。手元のMacで動かすためにアドホック署名します。普段使いする場合は、アプリを終了してから `build/` にあるアプリを「アプリケーション」に移動してください。
+
+## 使い方
+
+メニューバーのタイマーアイコンをクリックするか、<kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> でパネルを開閉できます。
+
+| 操作 | 動作 |
+| --- | --- |
+| **開始** | 集中または休憩を開始します。次の区間は自分で開始するまで待機します。 |
+| **一時停止** / **再開** | カウントダウンを止めたり、続きから始めたりできます。 |
+| ↺ | 現在の区間の残り時間を最初に戻します。 |
+| **一時メモ** | 入力するたびに自動保存します。削除するときは欄を空にします。 |
+| **Pomemo Notchを終了** | メニューバーのアイコンを右クリックして選びます。 |
+
+## 通知とプライバシー
+
+初回のタイマー開始時に、macOSが通知の許可を求めます。アプリの起動中に集中や休憩が終わると、ローカル通知でお知らせします。通知が使えない場合はシステム音が鳴ります。通知にメモの内容は含めません。
+
+メモとタイマーの状態はMacの `UserDefaults` に保存し、外部には送信しません。メモは次回起動時にも表示されます。パスワードやAPIキーの保管には使わないでください。アプリを閉じている間に終了時刻を過ぎた場合は、次の区間の開始待ちになります。
+
+<details>
+<summary><strong>開発・テストとトラブル対処</strong></summary>
+
+[main.swift](../main.swift) にタイマー、画面、セルフテスト、[FaceFrames.swift](../FaceFrames.swift) に2種類の表情を定義しています。ビルド時に署名を検証し、一時停止と再開、状態の復元、集中と休憩の切り替え、ノッチの有無に応じた表示位置をテストします。テストだけを再実行するには、次のコマンドを使います。
+
+```sh
+"build/Pomemo Notch.app/Contents/MacOS/PomemoNotch" --self-test
+```
+
+同期フォルダで署名エラーが出る場合は、出力先を一時フォルダに変更できます。
+
+```sh
+out="$(mktemp -d)"
+BUILD_DIR="$out" bash build.sh
+open "$out/Pomemo Notch.app"
+```
+
+[不具合の報告](https://github.com/yootaki/pomemo-notch/issues)には、macOSのバージョン、ノッチの有無、再現手順を添えてください。画像を共有する前にメモや通知の個人情報を隠してください。
+
+</details>
+
+---
+
+[MITライセンス](../LICENSE) · © 2026 yootaki

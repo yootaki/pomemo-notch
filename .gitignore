@@ -1,0 +1,21 @@
+# Local builds and Xcode state
+/build/
+/.build/
+DerivedData/
+*.app/
+*.dSYM/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Local configuration and signing material
+.env
+.env.*
+*.key
+*.pem
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keychain*

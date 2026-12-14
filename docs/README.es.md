@@ -1,0 +1,81 @@
+<h1 align="center">Pomemo Notch</h1>
+
+<p align="center"><strong>Un temporizador Pomodoro y un bloc de notas junto a la cámara de tu Mac.</strong></p>
+
+<p align="center">
+  <a href="../README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong>
+</p>
+
+<p align="center">
+  <img src="gallery.png" width="842" alt="A la izquierda, el temporizador y el bloc de notas. A la derecha, la cuenta atrás con una carita rosa que sonríe durante el descanso.">
+</p>
+
+Al iniciar **25 minutos de concentración**, verás una carita rosa a la izquierda de la cámara y la cuenta atrás a la derecha. Si se te ocurre algo, abre el panel, anótalo y pulsa <kbd>Esc</kbd> para volver al trabajo. El tiempo sigue corriendo. Empieza tu **descanso de 5 minutos** cuando quieras.
+
+En los Mac sin muesca, el temporizador aparece centrado en la parte superior de la pantalla. La interfaz está en japonés.
+
+<details>
+<summary>Ver las capturas por separado</summary>
+
+| Concentración | Descanso |
+| :---: | :---: |
+| <img src="panel.png" width="336" alt="Concentración · 25:00"> | <img src="break.png" width="336" alt="Descanso · 05:00"> |
+| <img src="timer.png" width="296" alt="Concentración · 18:34"> | <img src="break-timer.png" width="296" alt="Descanso · 03:23"> |
+
+</details>
+
+## Compilar y abrir la app
+
+Necesitas **macOS 14 o posterior** y Xcode o las herramientas de línea de comandos con Swift 5.9 o posterior. Si aún no las tienes, ejecuta `xcode-select --install`. La app no tiene dependencias externas.
+
+```sh
+git clone https://github.com/yootaki/pomemo-notch.git
+cd pomemo-notch
+bash build.sh
+open "build/Pomemo Notch.app"
+```
+
+Cuando aparezca `Pomodoro checks passed`, la compilación y las pruebas habrán terminado. El script aplica una firma ad hoc para usar la app en tu Mac. Si quieres conservarla, ciérrala y muévela de `build/` a Aplicaciones.
+
+## Cómo se usa
+
+Haz clic en el temporizador de la barra de menús o pulsa <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> para abrir o cerrar el panel.
+
+| Control | Acción |
+| --- | --- |
+| **開始** | Inicia el intervalo actual. Tú decides cuándo empezar cada sesión o descanso. |
+| **一時停止** / **再開** | Pausa o reanuda la cuenta atrás. |
+| ↺ | Restablece la duración del intervalo actual. |
+| **一時メモ** | Escribe una nota. Se guarda automáticamente. Vacía el campo para borrarla. |
+| **Pomemo Notchを終了** | Haz clic derecho en el icono de la barra de menús y elige esta opción para salir. |
+
+## Notificaciones y privacidad
+
+La primera vez que inicies el temporizador, macOS pedirá permiso para mostrar notificaciones. Si la app está abierta, te avisará al final de cada intervalo mediante una notificación local o un sonido del sistema si las notificaciones no están disponibles. La nota nunca aparece en los avisos.
+
+La app guarda la nota y el estado del temporizador en `UserDefaults` en tu Mac y no envía datos a la red. La nota reaparece al abrir la app. Evita guardar contraseñas o claves de API. Si el intervalo terminó con la app cerrada, el siguiente quedará a la espera.
+
+<details>
+<summary><strong>Desarrollo, pruebas y solución de problemas</strong></summary>
+
+[main.swift](../main.swift) contiene el temporizador, la interfaz y las pruebas. [FaceFrames.swift](../FaceFrames.swift) define las dos expresiones. Durante la compilación se verifica la firma y se prueban las pausas, la reanudación, la restauración del estado, los cambios de intervalo y la posición del temporizador con y sin muesca. Puedes repetir las pruebas con este comando.
+
+```sh
+"build/Pomemo Notch.app/Contents/MacOS/PomemoNotch" --self-test
+```
+
+Si la sincronización de una carpeta provoca errores de firma, usa un directorio temporal.
+
+```sh
+out="$(mktemp -d)"
+BUILD_DIR="$out" bash build.sh
+open "$out/Pomemo Notch.app"
+```
+
+Al [informar de un problema](https://github.com/yootaki/pomemo-notch/issues), indica tu versión de macOS, si tu pantalla tiene muesca y los pasos para reproducirlo. Oculta los datos personales de las notas y notificaciones antes de compartir capturas.
+
+</details>
+
+---
+
+[Licencia MIT](../LICENSE) · © 2026 yootaki
