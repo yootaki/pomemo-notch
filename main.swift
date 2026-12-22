@@ -568,6 +568,7 @@ final class Panel: NSPanel {
     }
     func notifyCompletion(of phase: Pomodoro.Phase) {
         let message = model.state.nextMessage
+        let (style, light) = DockStyle.current
         let center = UNUserNotificationCenter.current()
         center.getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else {
@@ -577,6 +578,7 @@ final class Panel: NSPanel {
             let content = UNMutableNotificationContent()
             content.title = phase == .focus ? tr("集中タイム終了", "Focus session complete") : tr("休憩タイム終了", "Break over")
             content.body = message
+            if let cat = style.notificationAttachment(light) { content.attachments = [cat] }
             content.sound = .default
             UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)) { error in
                 if error != nil { DispatchQueue.main.async { NSSound.beep() } }
@@ -688,9 +690,8 @@ final class Panel: NSPanel {
         if live.frame != target { live.setFrame(target, display: true) }
     }
     func refresh() {
-        let defaults = UserDefaults.standard
-        let light = Light.resolve(defaults.string(forKey: "daylightTheme") ?? "auto", hour: Calendar.current.component(.hour, from: Date()))
-        DockStyle.saved(defaults.string(forKey: DockStyle.key)).apply(light)
+        let (style, light) = DockStyle.current
+        style.apply(light)
         model.tick()
         refreshLive()
         item.button?.toolTip = "Pomemo Notch · " + shortcutTitle
@@ -777,8 +778,16 @@ final class Panel: NSPanel {
     }
 }
 
+#if EXPORT_ICONS
+try MainActor.assumeIsolated { try DockStyle.exportIcons() }
+#else
 if CommandLine.arguments.contains("--self-test") {
     precondition(DockStyle.saved("unknown") == .theme)
+    for style in DockStyle.allCases {
+        for light in Light.allCases {
+            precondition(style.notificationAttachment(light) != nil)
+        }
+    }
     precondition(DockStyle.allCases.allSatisfy { DockStyle.saved($0.rawValue) == $0 })
     precondition(PanelShortcut.standard.title == "⌃⌥⇧⌘P")
     precondition(PanelShortcut(code: 0, flags: [], key: "a") == nil)
@@ -876,3 +885,4 @@ if CommandLine.arguments.contains("--self-test") {
         withExtendedLifetime(delegate) { application.run() }
     }
 }
+#endif

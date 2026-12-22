@@ -10,6 +10,8 @@
 
 **소스 빌드** · Dock의 고양이를 클릭하면 패널이 열립니다. 설정에서 집중과 휴식 시간을 각각 1~99분으로 입력하고 표시 위치(노치 또는 메뉴 막대), 테마, 언어(일본어 또는 영어), 단축키를 바꿀 수 있습니다. ■를 누르면 현재 세션을 중단하고 집중 시작 전으로 돌아갑니다.
 
+<p align="center"><img src="settings.png" width="652" alt="Pomemo Notch · Settings"></p>
+
 ### DMG · v0.3.0
 
 <p align="center">
@@ -60,6 +62,13 @@ bash build.sh
 open "build/Pomemo Notch.app"
 ```
 
+Dock 아이콘은 테마 연동, 흰색, 검은색 중에서 선택하세요. 알림에는 선택한 고양이가 첨부됩니다. 발신자 아이콘과 첨부 이미지 표시 여부는 macOS에서 관리합니다. 현재 아이콘을 Finder에 고정하려면 다시 빌드하세요.
+
+```sh
+export POMEMO_ICON=current
+bash build.sh
+```
+
 `Pomodoro checks passed`가 나오면 빌드와 테스트가 끝난 것입니다. 스크립트는 이 Mac에서 실행할 수 있도록 앱에 애드혹 서명을 합니다. 계속 사용하려면 앱을 종료한 뒤 `build/`에서 응용 프로그램 폴더로 옮기세요.
 
 ## 사용 방법
@@ -83,7 +92,7 @@ open "build/Pomemo Notch.app"
 <details>
 <summary><strong>개발, 테스트 및 문제 해결</strong></summary>
 
-[main.swift](../main.swift)에는 타이머, 화면과 자체 테스트가, [FaceFrames.swift](../FaceFrames.swift)에는 두 가지 표정이 정의되어 있습니다. 빌드할 때 서명을 검증하고 일시 정지와 재개, 상태 복원, 집중과 휴식 전환, 노치 유무에 따른 배치를 테스트합니다. 아래 명령으로 테스트만 다시 실행할 수 있습니다.
+[main.swift](../main.swift)에는 타이머, 화면과 자체 테스트가, [FaceFrames.swift](../FaceFrames.swift)에는 고양이 애니메이션과 아이콘 코드가 있습니다. 빌드할 때 서명을 검증하고 일시 정지와 재개, 상태 복원, 집중과 휴식 전환, 노치 유무에 따른 배치를 테스트합니다. 아래 명령으로 테스트만 다시 실행할 수 있습니다.
 
 ```sh
 "build/Pomemo Notch.app/Contents/MacOS/PomemoNotch" --self-test

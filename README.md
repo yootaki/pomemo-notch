@@ -10,6 +10,8 @@
 
 **Source build** · Click the pixel cat in the Dock to open your notes and timer. In Settings, type focus and break durations (1–99 minutes each), choose the notch or menu bar, and set the theme, language (English or Japanese) and shortcut. ■ stops either session and returns to focus. Notifications show the next session’s duration.
 
+<p align="center"><img src="docs/settings.png" width="652" alt="Pomemo Notch · Settings"></p>
+
 ### DMG · v0.3.0
 
 <p align="center">
@@ -58,6 +60,13 @@ git clone https://github.com/yootaki/pomemo-notch.git
 cd pomemo-notch
 bash build.sh
 open "build/Pomemo Notch.app"
+```
+
+Choose **Match theme**, **White** or **Black** in Settings. The Dock follows your choice. New notifications attach the selected cat. macOS controls the sender icon and attachment visibility. To use the current selection as a fixed Finder icon, rebuild with the command below.
+
+```sh
+export POMEMO_ICON=current
+bash build.sh
 ```
 
 Look for `Pomodoro checks passed`. The script signs the app locally with an ad hoc signature. If you want to keep it, quit the app and move it from `build/` to Applications.

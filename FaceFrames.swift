@@ -1,3 +1,4 @@
+import UserNotifications
 import SwiftUI
 
 enum FaceFrames {
@@ -54,9 +55,24 @@ enum DockStyle: String, CaseIterable {
     @MainActor private static var applied: String?
     private func key(for light: Light) -> String { self == .theme ? light.rawValue : rawValue }
 
+    static var current: (DockStyle, Light) {
+        let defaults = UserDefaults.standard
+        let light = Light.resolve(defaults.string(forKey: "daylightTheme") ?? "auto", hour: Calendar.current.component(.hour, from: Date()))
+        return (saved(defaults.string(forKey: key)), light)
+    }
+
+    func notificationAttachment(_ light: Light) -> UNNotificationAttachment? {
+        guard let url = Bundle.main.url(forResource: key(for: light), withExtension: "png") else { return nil }
+        return try? UNNotificationAttachment(identifier: "cat", url: url)
+    }
+
     @MainActor func icon(_ light: Light) -> NSImage {
         let key = key(for: light)
         if let cached = Self.cache[key] { return cached }
+        if let url = Bundle.main.url(forResource: key, withExtension: "png"), let image = NSImage(contentsOf: url) {
+            Self.cache[key] = image
+            return image
+        }
         let base = self == .white ? NSColor.white : NSColor(light.palette.base)
         let glow = NSColor(light.palette.glow).withAlphaComponent(0.32)
         let image = NSImage(size: NSSize(width: 512, height: 512), flipped: false) { _ in
@@ -75,9 +91,26 @@ enum DockStyle: String, CaseIterable {
             }
             return true
         }
-        let result = self == .classic ? NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath) : image
+        let result = image
         Self.cache[key] = result
         return result
+    }
+
+    @MainActor static func exportIcons() throws {
+        let resources = Bundle.main.resourceURL!
+        for light in Light.allCases {
+            for style in [DockStyle.theme, .white] {
+                let url = resources.appendingPathComponent(style.key(for: light) + ".png")
+                let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 1024, pixelsHigh: 1024, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+                NSGraphicsContext.saveGraphicsState()
+                NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+                style.icon(light).draw(in: NSRect(x: 0, y: 0, width: 1024, height: 1024))
+                NSGraphicsContext.restoreGraphicsState()
+                try rep.representation(using: .png, properties: [:])!.write(to: url)
+            }
+        }
+        let (style, light) = current
+        print(style.key(for: light))
     }
 
     @MainActor func apply(_ light: Light) {

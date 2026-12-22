@@ -10,6 +10,8 @@
 
 **ソースからビルドした版** · Dockのドット絵の猫をクリックすると、タイマーとメモが開きます。歯車から集中・休憩時間をそれぞれ1〜99分で入力でき、表示位置（ノッチ／メニューバー）、テーマ、言語（日本語／英語）、ショートカットも変更できます。■で集中や休憩を中止すると、集中の開始前に戻ります。通知には次の時間が表示されます。
 
+<p align="center"><img src="settings.png" width="652" alt="Pomemo Notch · Settings"></p>
+
 ### DMG · v0.3.0
 
 <p align="center">
@@ -58,6 +60,13 @@ git clone https://github.com/yootaki/pomemo-notch.git
 cd pomemo-notch
 bash build.sh
 open "build/Pomemo Notch.app"
+```
+
+歯車の「Dockアイコン」で「テーマに合わせる」「白」「黒」を選べます。新しい通知には選んだ猫の画像が添付されます。通知の送信元アイコンと添付画像の表示はmacOSが管理します。Finder用のアイコンを今の設定に合わせるには、次のコマンドでビルドし直します。色はビルド時点で固定されます。
+
+```sh
+export POMEMO_ICON=current
+bash build.sh
 ```
 
 `Pomodoro checks passed` が表示されたらビルドとテストは完了です。手元のMacで動かすためにアドホック署名します。普段使いする場合は、アプリを終了してから `build/` にあるアプリを「アプリケーション」に移動してください。
