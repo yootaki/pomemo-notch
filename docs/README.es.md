@@ -6,9 +6,13 @@
   <a href="../README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong>
 </p>
 
-<p align="center">
-  <img src="gallery.png" width="842" alt="A la izquierda, el temporizador y el bloc de notas. A la derecha, la cuenta atrás con una carita rosa que sonríe durante el descanso.">
-</p>
+<p align="center"><img src="kitty.png" width="336" alt="Pomemo Notch"></p>
+
+**Versión del código fuente** · Haz clic en el gato del Dock para abrir el panel. En Ajustes puedes escribir los minutos de concentración y descanso (1–99), elegir entre la muesca y la barra de menús y cambiar el tema, el idioma (inglés o japonés) y el atajo. ■ detiene la sesión y vuelve al inicio de concentración.
+
+<p align="center"><img src="settings.png" width="652" alt="Pomemo Notch · Settings"></p>
+
+### DMG · v0.3.0
 
 <p align="center">
   <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Descargar para Mac · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
@@ -58,6 +62,13 @@ bash build.sh
 open "build/Pomemo Notch.app"
 ```
 
+Elige tema, blanco o negro para el Dock. Las notificaciones adjuntan el gato elegido. macOS controla el icono del remitente y la visibilidad de la imagen. Para fijar el icono actual en Finder, vuelve a compilar con este comando.
+
+```sh
+export POMEMO_ICON=current
+bash build.sh
+```
+
 Cuando aparezca `Pomodoro checks passed`, la compilación y las pruebas habrán terminado. El script aplica una firma ad hoc para usar la app en tu Mac. Si quieres conservarla, ciérrala y muévela de `build/` a Aplicaciones.
 
 ## Cómo se usa
@@ -81,7 +92,7 @@ La app guarda la nota y el estado del temporizador en `UserDefaults` en tu Mac y
 <details>
 <summary><strong>Desarrollo, pruebas y solución de problemas</strong></summary>
 
-[main.swift](../main.swift) contiene el temporizador, la interfaz y las pruebas. [FaceFrames.swift](../FaceFrames.swift) define las dos expresiones. Durante la compilación se verifica la firma y se prueban las pausas, la reanudación, la restauración del estado, los cambios de intervalo y la posición del temporizador con y sin muesca. Puedes repetir las pruebas con este comando.
+[main.swift](../main.swift) contiene el temporizador, la interfaz y las pruebas. [FaceFrames.swift](../FaceFrames.swift) carga los fotogramas del gato. Durante la compilación se verifica la firma y se prueban las pausas, la reanudación, la restauración del estado, los cambios de intervalo y la posición del temporizador con y sin muesca. Puedes repetir las pruebas con este comando.
 
 ```sh
 "build/Pomemo Notch.app/Contents/MacOS/PomemoNotch" --self-test

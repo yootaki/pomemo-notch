@@ -3,10 +3,12 @@
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>io.github.yootaki.pomemonotch</string>
 <key>CFBundleName</key><string>Pomemo Notch</string>
+<key>CFBundleDevelopmentRegion</key><string>ja</string>
+<key>CFBundleLocalizations</key><array><string>ja</string><string>en</string></array>
+<key>CFBundleIconFile</key><string>AppIcon.icns</string>
 <key>CFBundleExecutable</key><string>PomemoNotch</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>3</string>
 <key>CFBundleShortVersionString</key><string>0.3.0</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
-<key>LSUIElement</key><true/>
 </dict></plist>

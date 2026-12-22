@@ -6,9 +6,13 @@
   <a href="../README.md">English</a> · <a href="README.ja.md">日本語</a> · <strong>简体中文</strong> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
 </p>
 
-<p align="center">
-  <img src="gallery.png" width="842" alt="左侧是计时器和便签，右侧是专注和休息时的刘海显示。休息时，粉色像素小脸会露出笑容。">
-</p>
+<p align="center"><img src="kitty.png" width="336" alt="Pomemo Notch"></p>
+
+**源码构建版** · 点击程序坞中的像素猫即可打开面板。可在设置中分别输入专注和休息时长（1–99 分钟），选择刘海或菜单栏，并更改主题、语言（日语或英语）和快捷键。点击 ■ 可中止当前计时并回到专注准备状态。
+
+<p align="center"><img src="settings.png" width="652" alt="Pomemo Notch · Settings"></p>
+
+### DMG · v0.3.0
 
 <p align="center">
   <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ 下载 Mac 版 · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
@@ -58,6 +62,13 @@ bash build.sh
 open "build/Pomemo Notch.app"
 ```
 
+程序坞图标可跟随主题或固定为白色、黑色。通知会附上所选的猫咪图片。发送方图标和附件是否显示由 macOS 管理。要让访达固定使用当前图标，请重新构建。
+
+```sh
+export POMEMO_ICON=current
+bash build.sh
+```
+
 看到 `Pomodoro checks passed` 即表示构建和测试成功。脚本会为应用进行本地临时签名。如果想长期使用，请先退出应用，再将它从 `build/` 移到“应用程序”文件夹。
 
 ## 使用方法
@@ -81,7 +92,7 @@ open "build/Pomemo Notch.app"
 <details>
 <summary><strong>开发、测试与故障排查</strong></summary>
 
-[main.swift](../main.swift) 包含计时器、界面和自测代码，[FaceFrames.swift](../FaceFrames.swift) 定义两种表情。构建时会验证签名，并测试暂停与继续、状态恢复、时段切换，以及有无刘海时的布局。用以下命令单独运行自测。
+[main.swift](../main.swift) 包含计时器、界面和自测代码，[FaceFrames.swift](../FaceFrames.swift) 加载猫咪动画和图标。构建时会验证签名，并测试暂停与继续、状态恢复、时段切换，以及有无刘海时的布局。用以下命令单独运行自测。
 
 ```sh
 "build/Pomemo Notch.app/Contents/MacOS/PomemoNotch" --self-test

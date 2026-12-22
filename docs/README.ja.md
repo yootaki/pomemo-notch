@@ -6,9 +6,13 @@
   <a href="../README.md">English</a> · <strong>日本語</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
 </p>
 
-<p align="center">
-  <img src="gallery.png" width="842" alt="左はタイマーと一時メモ。右は集中中と休憩中のノッチ表示。休憩中はピンクのドット顔が笑顔になります。">
-</p>
+<p align="center"><img src="kitty.png" width="336" alt="Pomemo Notch"></p>
+
+**ソースからビルドした版** · Dockのドット絵の猫をクリックすると、タイマーとメモが開きます。歯車から集中・休憩時間をそれぞれ1〜99分で入力でき、表示位置（ノッチ／メニューバー）、テーマ、言語（日本語／英語）、ショートカットも変更できます。■で集中や休憩を中止すると、集中の開始前に戻ります。通知には次の時間が表示されます。
+
+<p align="center"><img src="settings.png" width="652" alt="Pomemo Notch · Settings"></p>
+
+### DMG · v0.3.0
 
 <p align="center">
   <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Mac版をダウンロード · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
@@ -58,11 +62,20 @@ bash build.sh
 open "build/Pomemo Notch.app"
 ```
 
+歯車の「Dockアイコン」で「テーマに合わせる」「白」「黒」を選べます。新しい通知には選んだ猫の画像が添付されます。通知の送信元アイコンと添付画像の表示はmacOSが管理します。Finder用のアイコンを今の設定に合わせるには、次のコマンドでビルドし直します。色はビルド時点で固定されます。
+
+```sh
+export POMEMO_ICON=current
+bash build.sh
+```
+
 `Pomodoro checks passed` が表示されたらビルドとテストは完了です。手元のMacで動かすためにアドホック署名します。普段使いする場合は、アプリを終了してから `build/` にあるアプリを「アプリケーション」に移動してください。
 
 ## 使い方
 
 メニューバーのタイマーアイコンをクリックするか、<kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> でパネルを開閉できます。
+
+初期設定を変更するには、パネル右上の歯車を押して「開閉ショートカット」を選びます。Control、Option、Command のいずれかと使いたいキーを同時に押し、「保存」を選んでください。macOSや他のアプリで使っている組み合わせは避けてください。
 
 | 操作 | 動作 |
 | --- | --- |
@@ -81,7 +94,7 @@ open "build/Pomemo Notch.app"
 <details>
 <summary><strong>開発・テストとトラブル対処</strong></summary>
 
-[main.swift](../main.swift) にタイマー、画面、セルフテスト、[FaceFrames.swift](../FaceFrames.swift) に2種類の表情を定義しています。ビルド時に署名を検証し、一時停止と再開、状態の復元、集中と休憩の切り替え、ノッチの有無に応じた表示位置をテストします。テストだけを再実行するには、次のコマンドを使います。
+[main.swift](../main.swift) にタイマー、画面、セルフテスト、[FaceFrames.swift](../FaceFrames.swift) で猫のアニメーションを読み込みます。ビルド時に署名を検証し、一時停止と再開、状態の復元、集中と休憩の切り替え、ノッチの有無に応じた表示位置をテストします。テストだけを再実行するには、次のコマンドを使います。
 
 ```sh
 "build/Pomemo Notch.app/Contents/MacOS/PomemoNotch" --self-test
