@@ -375,6 +375,7 @@ private struct MinuteInput: View {
 }
 
 private struct SettingsView: View {
+    @AppStorage(DockStyle.key) private var dockStyle = DockStyle.theme
     @ObservedObject var model: Model
 
     private func durationRow(_ phase: Pomodoro.Phase, _ title: String) -> some View {
@@ -413,6 +414,26 @@ private struct SettingsView: View {
                 Button(action: close) { Image(systemName: "xmark").frame(width: 22, height: 22) }
                     .buttonStyle(.plain).accessibilityLabel(tr("閉じる", "Close"))
             }
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(tr("Dockアイコン", "Dock Icon"))
+                    Text(dockStyle.title).font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                HStack(spacing: 8) {
+                    ForEach(DockStyle.allCases, id: \.self) { style in
+                        Button {
+                            dockStyle = style
+                            style.apply(light)
+                        } label: {
+                            Image(nsImage: style.icon(light))
+                                .resizable().frame(width: 40, height: 40)
+                                .overlay(RoundedRectangle(cornerRadius: 10).stroke(style == dockStyle ? Almost.blue : .clear, lineWidth: 2))
+                        }.buttonStyle(.plain).help(style.title).accessibilityLabel(style.title)
+                            .accessibilityAddTraits(style == dockStyle ? .isSelected : [])
+                    }
+                }.frame(width: 140)
+            }
             durationRow(.focus, tr("集中時間", "Focus Duration"))
             durationRow(.rest, tr("休憩時間", "Break Duration"))
             row(tr("タイマーの表示位置", "Timer Location"), choices: TimerLocation.allCases.map(\.title),
@@ -431,7 +452,7 @@ private struct SettingsView: View {
                     .help(tr("ショートカットを変更", "Change shortcut"))
             }
         }
-        .padding(16).frame(width: 304, height: 288)
+        .padding(16).frame(width: 304, height: 340)
         .background(light.palette.base.opacity(0.92), in: RoundedRectangle(cornerRadius: 16))
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(.primary.opacity(0.16)))
@@ -587,7 +608,7 @@ final class Panel: NSPanel {
         let beside = right + 304 <= bounds.maxX || left >= bounds.minX
         let x = right + 304 <= bounds.maxX ? right : (beside ? left : panel.frame.midX - 152)
         let top = beside ? panel.frame.maxY : panel.frame.minY - 8
-        settings.setFrame(NSRect(x: x, y: top - 288, width: 304, height: 288), display: true)
+        settings.setFrame(NSRect(x: x, y: top - 340, width: 304, height: 340), display: true)
         panel.addChildWindow(settings, ordered: .above)
         settings.makeKeyAndOrderFront(nil)
     }
@@ -667,6 +688,9 @@ final class Panel: NSPanel {
         if live.frame != target { live.setFrame(target, display: true) }
     }
     func refresh() {
+        let defaults = UserDefaults.standard
+        let light = Light.resolve(defaults.string(forKey: "daylightTheme") ?? "auto", hour: Calendar.current.component(.hour, from: Date()))
+        DockStyle.saved(defaults.string(forKey: DockStyle.key)).apply(light)
         model.tick()
         refreshLive()
         item.button?.toolTip = "Pomemo Notch · " + shortcutTitle
@@ -754,6 +778,8 @@ final class Panel: NSPanel {
 }
 
 if CommandLine.arguments.contains("--self-test") {
+    precondition(DockStyle.saved("unknown") == .theme)
+    precondition(DockStyle.allCases.allSatisfy { DockStyle.saved($0.rawValue) == $0 })
     precondition(PanelShortcut.standard.title == "⌃⌥⇧⌘P")
     precondition(PanelShortcut(code: 0, flags: [], key: "a") == nil)
     precondition(PanelShortcut(code: 0, flags: .shift, key: "A") == nil)
