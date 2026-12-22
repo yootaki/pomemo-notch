@@ -6,9 +6,11 @@
   <a href="../README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong>
 </p>
 
-<p align="center">
-  <img src="gallery.png" width="842" alt="A la izquierda, el temporizador y el bloc de notas. A la derecha, la cuenta atrás con una carita rosa que sonríe durante el descanso.">
-</p>
+<p align="center"><img src="kitty.png" width="336" alt="Pomemo Notch"></p>
+
+**Versión del código fuente** · Haz clic en el gato del Dock para abrir el panel. En Ajustes puedes escribir los minutos de concentración y descanso (1–99), elegir entre la muesca y la barra de menús y cambiar el tema, el idioma (inglés o japonés) y el atajo. ■ detiene la sesión y vuelve al inicio de concentración.
+
+### DMG · v0.3.0
 
 <p align="center">
   <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Descargar para Mac · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>

@@ -8,20 +8,34 @@ minimum=$(plutil -extract LSMinimumSystemVersion raw Info.plist)
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp -X Info.plist "$app/Contents/Info.plist"
 cp -X LICENSE "$app/Contents/Resources/LICENSE"
+cp -X CatWheel.png "$app/Contents/Resources/CatWheel.png"
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+icons="$work/AppIcon.iconset"
+mkdir -p "$icons"
+for size in 16 32 128 256 512; do
+  name="$icons/icon_${size}x${size}"
+  sips -z "$size" "$size" AppIcon.png --out "$name.png" >/dev/null
+  double=$((size * 2))
+  sips -z "$double" "$double" AppIcon.png --out "$name@2x.png" >/dev/null
+done
+iconutil -c icns "$icons" -o "$app/Contents/Resources/AppIcon.icns"
 
 compile() {
     xcrun swiftc -O -target "$1-apple-macos$minimum" -module-name PomemoNotch \
-        -file-prefix-map "$PWD"=. FaceFrames.swift main.swift -o "$2"
+        -file-prefix-map "$PWD"=. FaceFrames.swift PanelShortcut.swift main.swift -o "$2"
 }
 
 case "${1:-}" in
     --universal)
-        slices=$(mktemp -d)
-        trap 'rm -rf "$slices"' EXIT
-        compile arm64 "$slices/arm64"
-        compile x86_64 "$slices/x86_64"
-        xcrun lipo -create "$slices/arm64" "$slices/x86_64" -output "$binary"
-        xcrun lipo "$binary" -verify_arch arm64 x86_64
+        compile arm64 "$work/arm64"
+        compile x86_64 "$work/x86_64"
+        xcrun lipo -create "$work/arm64" "$work/x86_64" -output "$binary"
+        case "$(xcrun lipo -archs "$binary")" in
+            "arm64 x86_64"|"x86_64 arm64") ;;
+            *) echo "Missing universal slices" >&2; exit 1 ;;
+        esac
         ;;
     "") compile "$(uname -m)" "$binary" ;;
     *) echo 'Usage: bash build.sh [--universal]' >&2; exit 2 ;;

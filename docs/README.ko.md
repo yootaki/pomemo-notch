@@ -6,9 +6,11 @@
   <a href="../README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>한국어</strong> · <a href="README.es.md">Español</a>
 </p>
 
-<p align="center">
-  <img src="gallery.png" width="842" alt="왼쪽에는 타이머와 메모장, 오른쪽에는 집중할 때와 쉴 때 노치에 나타나는 분홍색 표정과 남은 시간이 보입니다.">
-</p>
+<p align="center"><img src="kitty.png" width="336" alt="Pomemo Notch"></p>
+
+**소스 빌드** · Dock의 고양이를 클릭하면 패널이 열립니다. 설정에서 집중과 휴식 시간을 각각 1~99분으로 입력하고 표시 위치(노치 또는 메뉴 막대), 테마, 언어(일본어 또는 영어), 단축키를 바꿀 수 있습니다. ■를 누르면 현재 세션을 중단하고 집중 시작 전으로 돌아갑니다.
+
+### DMG · v0.3.0
 
 <p align="center">
   <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Mac용 다운로드 · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>

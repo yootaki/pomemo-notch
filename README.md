@@ -6,9 +6,11 @@
   <strong>English</strong> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.zh-CN.md">简体中文</a> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.es.md">Español</a>
 </p>
 
-<p align="center">
-  <img src="docs/gallery.png" width="842" alt="The scratchpad and timer on the left. A pink pixel face counts down a focus session and smiles during a break on the right.">
-</p>
+<p align="center"><img src="docs/kitty.png" width="336" alt="Pomemo Notch"></p>
+
+**Source build** · Click the pixel cat in the Dock to open your notes and timer. In Settings, type focus and break durations (1–99 minutes each), choose the notch or menu bar, and set the theme, language (English or Japanese) and shortcut. ■ stops either session and returns to focus. Notifications show the next session’s duration.
+
+### DMG · v0.3.0
 
 <p align="center">
   <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ Download for Mac · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
@@ -64,6 +66,8 @@ Look for `Pomodoro checks passed`. The script signs the app locally with an ad h
 
 Click the timer icon in the menu bar or press <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> to toggle the panel.
 
+To change the default, click the gear in the panel and select **Panel Shortcut**. Press a key with Control, Option or Command and click **Save**. Avoid shortcuts used by macOS or other apps.
+
 | Control | Action |
 | --- | --- |
 | **開始** | Start the current session. Focus and break sessions wait for you to start them. |
@@ -81,7 +85,7 @@ The app stores the note and timer in `UserDefaults` on your Mac. It makes no net
 <details>
 <summary><strong>Development and troubleshooting</strong></summary>
 
-[main.swift](main.swift) contains the timer, UI and self-tests. [FaceFrames.swift](FaceFrames.swift) defines the two expressions. The build checks the signature, timer transitions, pause and resume, state restoration, and layout with and without a notch. To rerun the tests on a built app, use the following command.
+[main.swift](main.swift) contains the timer, UI and self-tests. [FaceFrames.swift](FaceFrames.swift) loads the cat animation frames. The build checks the signature, timer transitions, pause and resume, state restoration, and layout with and without a notch. To rerun the tests on a built app, use the following command.
 
 ```sh
 "build/Pomemo Notch.app/Contents/MacOS/PomemoNotch" --self-test

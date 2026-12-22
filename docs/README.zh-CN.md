@@ -6,9 +6,11 @@
   <a href="../README.md">English</a> · <a href="README.ja.md">日本語</a> · <strong>简体中文</strong> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
 </p>
 
-<p align="center">
-  <img src="gallery.png" width="842" alt="左侧是计时器和便签，右侧是专注和休息时的刘海显示。休息时，粉色像素小脸会露出笑容。">
-</p>
+<p align="center"><img src="kitty.png" width="336" alt="Pomemo Notch"></p>
+
+**源码构建版** · 点击程序坞中的像素猫即可打开面板。可在设置中分别输入专注和休息时长（1–99 分钟），选择刘海或菜单栏，并更改主题、语言（日语或英语）和快捷键。点击 ■ 可中止当前计时并回到专注准备状态。
+
+### DMG · v0.3.0
 
 <p align="center">
   <a href="https://github.com/yootaki/pomemo-notch/releases/download/v0.3.0/Pomemo-Notch-0.3.0-universal-unnotarized.dmg"><strong>↓ 下载 Mac 版 · DMG</strong></a> &nbsp;·&nbsp; <a href="https://github.com/yootaki/pomemo-notch/releases/tag/v0.3.0">v0.3.0</a><br>
