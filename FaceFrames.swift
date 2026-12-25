@@ -19,6 +19,87 @@ enum FaceFrames {
     }
 }
 
+// メニューバー用。WhatGrew と同じ18pxの単色の猫で、目覚まし時計が Pomemo の目印になる。
+// 外部ディスプレイの等倍表示でも潰れないよう、縮小せず1ドット=1ptで描く。
+enum MenuCat {
+    static let side = 18
+    static let interval = 0.25
+    static let idle = 8
+    static let asleep = 9
+
+    private static let awakeHead = """
+    ....#.....#.......
+    ....##...##.......
+    ....#######...#...
+    ....#######...#...
+    ....#.###.#...#...
+    ....#.###.#...#...
+    ....#######..##...
+    """
+    private static let asleepHead = """
+    ............####..
+    ....#.....#...#...
+    ....##...##..#....
+    ....#######.####..
+    ....#######.......
+    ....#..#..#.......
+    ....#######..####.
+    """
+    private static let clock = """
+    ...############...
+    ..##..........##..
+    ..#............#..
+    ..#............#..
+    ..#............#..
+    ..#............#..
+    ..#............#..
+    ..##..........##..
+    ...############...
+    ...##........##...
+    """
+    private static let stillHands = [(8, 9), (8, 10), (8, 11), (8, 12), (9, 12), (10, 12), (11, 12)]
+    // 時計の中心から見た針の先。上から右回り。
+    private static let turns = [(0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1)]
+
+    static let frames: [[CGRect]] = {
+        let moving = turns.enumerated().map { step, turn in
+            let length = turn.1 == 0 ? 3 : 2
+            let hand = (0...length).map { (8 + turn.0 * $0, 11 + turn.1 * $0) }
+            return frame(awakeHead, hands: hand + [tailTip(left: step % 4 > 1)])
+        }
+        return moving + [frame(awakeHead, hands: stillHands + [tailTip(left: false)]),
+                         frame(asleepHead, hands: stillHands)]
+    }()
+
+    private static func tailTip(left: Bool) -> (Int, Int) { (left ? 13 : 15, 2) }
+
+    private static func frame(_ head: String, hands: [(Int, Int)]) -> [CGRect] {
+        // 17行の絵を1ドット下げ、WhatGrew の猫と底をそろえる。
+        let rows = (head + "\n" + clock).split(separator: "\n")
+        let drawn = rows.enumerated().flatMap { y, row in
+            row.enumerated().compactMap { x, mark in mark == "#" ? (x, y) : nil }
+        }
+        return (drawn + hands).map { CGRect(x: $0.0, y: $0.1 + 1, width: 1, height: 1) }
+    }
+
+    static let images: [NSImage] = frames.map { dots in
+        let image = NSImage(size: NSSize(width: side, height: side), flipped: true) { _ in
+            NSGraphicsContext.current?.shouldAntialias = false
+            NSColor.black.setFill()
+            dots.fill()
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "Pomemo Notch"
+        return image
+    }
+
+    static func index(phase: Pomodoro.Phase, moving: Bool, time: TimeInterval) -> Int {
+        if phase == .rest { return asleep }
+        return moving ? Int(time / interval) % turns.count : idle
+    }
+}
+
 struct WheelCat: View {
     let phase: Pomodoro.Phase
     let running: Bool

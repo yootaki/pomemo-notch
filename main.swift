@@ -537,7 +537,7 @@ final class Panel: NSPanel {
         panel.contentView = host
         register()
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = NSImage(systemSymbolName: "timer", accessibilityDescription: "Pomemo Notch")
+        item.button?.image = MenuCat.images[MenuCat.idle]
         item.button?.target = self
         item.button?.action = #selector(menuClick(_:))
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -630,16 +630,11 @@ final class Panel: NSPanel {
     }
     private var catTimer: Timer?
     private var showingMenuTimer = false
-    private let catIcons = FaceFrames.images.map {
-        let icon = NSImage(cgImage: $0, size: NSSize(width: 18, height: 18))
-        icon.accessibilityDescription = "Pomemo Notch"
-        return icon
-    }
 
     private func updateCat() {
-        let index = FaceFrames.index(phase: model.state.phase, moving: catTimer != nil,
-                                     time: Date().timeIntervalSince1970)
-        if catIcons.indices.contains(index) { item.button?.image = catIcons[index] }
+        let index = MenuCat.index(phase: model.state.phase, moving: catTimer != nil,
+                                  time: Date().timeIntervalSince1970)
+        item.button?.image = MenuCat.images[index]
     }
 
     private func showMenuTimer(_ visible: Bool) {
@@ -649,7 +644,7 @@ final class Panel: NSPanel {
             catTimer?.invalidate()
             catTimer = nil
         } else if catTimer == nil {
-            let tick = Timer(timeInterval: FaceFrames.interval, repeats: true) { [weak self] _ in
+            let tick = Timer(timeInterval: MenuCat.interval, repeats: true) { [weak self] _ in
                 MainActor.assumeIsolated { self?.updateCat() }
             }
             catTimer = tick
@@ -826,6 +821,15 @@ if CommandLine.arguments.contains("--self-test") {
     precondition(TimerLocation.menuBar.resolved(hasNotch: true) == .menuBar)
     precondition(TimerLocation.notch.resolved(hasNotch: true) == .notch)
     precondition(FaceFrames.images.count == 18)
+    let menuArea = CGRect(x: 0, y: 0, width: MenuCat.side, height: MenuCat.side)
+    precondition(MenuCat.images.count == 10)
+    precondition(MenuCat.frames.indices.allSatisfy { !MenuCat.frames[..<$0].contains(MenuCat.frames[$0]) })
+    precondition(MenuCat.frames.allSatisfy { $0.allSatisfy(menuArea.contains) })
+    precondition(MenuCat.images.allSatisfy { $0.isTemplate && $0.size == menuArea.size })
+    precondition(MenuCat.index(phase: .focus, moving: false, time: 1) == MenuCat.idle)
+    precondition(MenuCat.index(phase: .rest, moving: true, time: 1) == MenuCat.asleep)
+    precondition(MenuCat.index(phase: .focus, moving: true, time: 0.26) == 1)
+    precondition(MenuCat.index(phase: .focus, moving: true, time: 2) == 0)
     precondition(FaceFrames.index(phase: .focus, moving: false, time: 1) == 16)
     precondition(FaceFrames.index(phase: .rest, moving: true, time: 1) == 17)
     precondition(FaceFrames.index(phase: .focus, moving: true, time: 0.081) == 1)
