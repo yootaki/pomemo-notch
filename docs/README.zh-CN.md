@@ -73,7 +73,7 @@ bash build.sh
 
 ## 使用方法
 
-点击菜单栏的计时器图标，或按 <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> 打开或关闭面板。
+点击菜单栏中的 Pomemo Notch 图标，或按 <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> 打开或关闭面板。
 
 | 日文界面 | 操作 |
 | --- | --- |
