@@ -19,49 +19,6 @@ enum FaceFrames {
     }
 }
 
-// WhatGrew のメニューバーと同じ猫。目覚まし時計が Pomemo の目印になる。
-enum MenuCat {
-    static let side = 18
-    private static let rows = """
-    ....#.....#.......
-    ....##...##.......
-    ....#######...##..
-    ....#######...#...
-    ....#.###.#...#...
-    ....#.###.#...#...
-    ....#######..##...
-    ...############...
-    ..##..........##..
-    ..#.....#......#..
-    ..#.....#......#..
-    ..#.....#......#..
-    ..#.....####...#..
-    ..#............#..
-    ..##..........##..
-    ...############...
-    ...##........##...
-    """.split(separator: "\n").map(Array.init)
-
-    static let dots: [CGRect] = rows.enumerated().flatMap { y, row in
-        row.enumerated().compactMap { x, mark in
-            mark == "#" ? CGRect(x: x, y: rows.count - 1 - y, width: 1, height: 1) : nil
-        }
-    }
-
-    // 色はメニューバーの明暗にOSが合わせる。ドットの境目をにじませない。
-    static let image: NSImage = {
-        let image = NSImage(size: NSSize(width: side, height: side), flipped: false) { _ in
-            NSGraphicsContext.current?.shouldAntialias = false
-            NSColor.black.setFill()
-            dots.fill()
-            return true
-        }
-        image.isTemplate = true
-        image.accessibilityDescription = "Pomemo Notch"
-        return image
-    }()
-}
-
 struct WheelCat: View {
     let phase: Pomodoro.Phase
     let running: Bool

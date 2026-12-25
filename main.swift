@@ -537,7 +537,7 @@ final class Panel: NSPanel {
         panel.contentView = host
         register()
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = MenuCat.image
+        item.button?.image = NSImage(systemSymbolName: "timer", accessibilityDescription: "Pomemo Notch")
         item.button?.target = self
         item.button?.action = #selector(menuClick(_:))
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -630,7 +630,11 @@ final class Panel: NSPanel {
     }
     private var catTimer: Timer?
     private var showingMenuTimer = false
-    private let catIcons = FaceFrames.images.map { NSImage(cgImage: $0, size: NSSize(width: 18, height: 18)) }
+    private let catIcons = FaceFrames.images.map {
+        let icon = NSImage(cgImage: $0, size: NSSize(width: 18, height: 18))
+        icon.accessibilityDescription = "Pomemo Notch"
+        return icon
+    }
 
     private func updateCat() {
         let index = FaceFrames.index(phase: model.state.phase, moving: catTimer != nil,
@@ -655,13 +659,12 @@ final class Panel: NSPanel {
             button.imagePosition = .imageLeading
             button.font = .monospacedDigitSystemFont(ofSize: 13, weight: .medium)
             button.title = " " + model.clock
-            updateCat()
         } else if showingMenuTimer {
             button.title = ""
             button.imagePosition = .imageOnly
-            button.image = MenuCat.image
         }
         showingMenuTimer = visible
+        updateCat()
     }
 
     func refreshLive() {
@@ -823,9 +826,6 @@ if CommandLine.arguments.contains("--self-test") {
     precondition(TimerLocation.menuBar.resolved(hasNotch: true) == .menuBar)
     precondition(TimerLocation.notch.resolved(hasNotch: true) == .notch)
     precondition(FaceFrames.images.count == 18)
-    let menuBounds = CGRect(x: 0, y: 0, width: MenuCat.side, height: MenuCat.side)
-    precondition(!MenuCat.dots.isEmpty && MenuCat.dots.allSatisfy(menuBounds.contains))
-    precondition(MenuCat.image.isTemplate && MenuCat.image.size == menuBounds.size)
     precondition(FaceFrames.index(phase: .focus, moving: false, time: 1) == 16)
     precondition(FaceFrames.index(phase: .rest, moving: true, time: 1) == 17)
     precondition(FaceFrames.index(phase: .focus, moving: true, time: 0.081) == 1)
