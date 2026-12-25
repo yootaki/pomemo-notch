@@ -537,7 +537,7 @@ final class Panel: NSPanel {
         panel.contentView = host
         register()
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = NSImage(systemSymbolName: "timer", accessibilityDescription: "Pomemo Notch")
+        item.button?.image = MenuCat.image
         item.button?.target = self
         item.button?.action = #selector(menuClick(_:))
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -659,7 +659,7 @@ final class Panel: NSPanel {
         } else if showingMenuTimer {
             button.title = ""
             button.imagePosition = .imageOnly
-            button.image = NSImage(systemSymbolName: "timer", accessibilityDescription: "Pomemo Notch")
+            button.image = MenuCat.image
         }
         showingMenuTimer = visible
     }
@@ -823,6 +823,9 @@ if CommandLine.arguments.contains("--self-test") {
     precondition(TimerLocation.menuBar.resolved(hasNotch: true) == .menuBar)
     precondition(TimerLocation.notch.resolved(hasNotch: true) == .notch)
     precondition(FaceFrames.images.count == 18)
+    let menuBounds = CGRect(x: 0, y: 0, width: MenuCat.side, height: MenuCat.side)
+    precondition(!MenuCat.dots.isEmpty && MenuCat.dots.allSatisfy(menuBounds.contains))
+    precondition(MenuCat.image.isTemplate && MenuCat.image.size == menuBounds.size)
     precondition(FaceFrames.index(phase: .focus, moving: false, time: 1) == 16)
     precondition(FaceFrames.index(phase: .rest, moving: true, time: 1) == 17)
     precondition(FaceFrames.index(phase: .focus, moving: true, time: 0.081) == 1)
