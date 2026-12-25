@@ -73,7 +73,7 @@ bash build.sh
 
 ## 사용 방법
 
-메뉴 막대의 타이머 아이콘을 클릭하거나 <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> 키를 눌러 패널을 열고 닫을 수 있습니다.
+메뉴 막대의 Pomemo Notch 아이콘을 클릭하거나 <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> 키를 눌러 패널을 열고 닫을 수 있습니다.
 
 | 화면 표시 | 기능 |
 | --- | --- |

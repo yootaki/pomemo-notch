@@ -98,6 +98,16 @@ enum MenuCat {
         if phase == .rest { return asleep }
         return moving ? Int(time / interval) % turns.count : idle
     }
+
+    static func moves(showingTime: Bool, phase: Pomodoro.Phase, reduceMotion: Bool) -> Bool {
+        showingTime && phase == .focus && !reduceMotion
+    }
+
+    // 画像の説明文がタイトルより優先されるため、残り時間も読み上げ名に含める。
+    static func label(phase: Pomodoro.Phase, clock: String?) -> String {
+        guard let clock else { return "Pomemo Notch" }
+        return "Pomemo Notch, \(phase.label) \(clock)"
+    }
 }
 
 struct WheelCat: View {

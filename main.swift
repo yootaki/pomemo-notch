@@ -639,7 +639,8 @@ final class Panel: NSPanel {
 
     private func showMenuTimer(_ visible: Bool) {
         guard let button = item?.button else { return }
-        let animate = visible && model.state.phase == .focus && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+        let animate = MenuCat.moves(showingTime: visible, phase: model.state.phase,
+                                    reduceMotion: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
         if !animate {
             catTimer?.invalidate()
             catTimer = nil
@@ -659,6 +660,7 @@ final class Panel: NSPanel {
             button.imagePosition = .imageOnly
         }
         showingMenuTimer = visible
+        button.setAccessibilityLabel(MenuCat.label(phase: model.state.phase, clock: visible ? model.clock : nil))
         updateCat()
     }
 
@@ -830,6 +832,12 @@ if CommandLine.arguments.contains("--self-test") {
     precondition(MenuCat.index(phase: .rest, moving: true, time: 1) == MenuCat.asleep)
     precondition(MenuCat.index(phase: .focus, moving: true, time: 0.26) == 1)
     precondition(MenuCat.index(phase: .focus, moving: true, time: 2) == 0)
+    precondition(MenuCat.moves(showingTime: true, phase: .focus, reduceMotion: false))
+    precondition(!MenuCat.moves(showingTime: false, phase: .focus, reduceMotion: false))
+    precondition(!MenuCat.moves(showingTime: true, phase: .rest, reduceMotion: false))
+    precondition(!MenuCat.moves(showingTime: true, phase: .focus, reduceMotion: true))
+    precondition(MenuCat.label(phase: .focus, clock: nil) == "Pomemo Notch")
+    precondition(MenuCat.label(phase: .rest, clock: "04:59") == "Pomemo Notch, \(Pomodoro.Phase.rest.label) 04:59")
     precondition(FaceFrames.index(phase: .focus, moving: false, time: 1) == 16)
     precondition(FaceFrames.index(phase: .rest, moving: true, time: 1) == 17)
     precondition(FaceFrames.index(phase: .focus, moving: true, time: 0.081) == 1)

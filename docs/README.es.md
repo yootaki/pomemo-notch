@@ -73,7 +73,7 @@ Cuando aparezca `Pomodoro checks passed`, la compilación y las pruebas habrán 
 
 ## Cómo se usa
 
-Haz clic en el temporizador de la barra de menús o pulsa <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> para abrir o cerrar el panel.
+Haz clic en el icono de Pomemo Notch en la barra de menús o pulsa <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> para abrir o cerrar el panel.
 
 | Control | Acción |
 | --- | --- |

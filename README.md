@@ -73,7 +73,7 @@ Look for `Pomodoro checks passed`. The script signs the app locally with an ad h
 
 ## Using the timer
 
-Click the timer icon in the menu bar or press <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> to toggle the panel.
+Click the Pomemo Notch icon in the menu bar or press <kbd>⌃</kbd> + <kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd> to toggle the panel.
 
 To change the default, click the gear in the panel and select **Panel Shortcut**. Press a key with Control, Option or Command and click **Save**. Avoid shortcuts used by macOS or other apps.
 
